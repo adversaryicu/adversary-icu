@@ -3,7 +3,7 @@
 # Production build wrapper for Adversary ICU.
 #
 # Runs the Hugo production build and then the private-material guard so a
-# deployment can never include /research/ or HUGO_MAINTENANCE_AUDIT.md.
+# deployment can never include /research-workspace/ material.
 #
 # Usable as the Cloudflare Workers build command:
 #   ./scripts/build.sh

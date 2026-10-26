@@ -28,6 +28,7 @@ fi
 
 # Protected paths (relative to the asset directory).
 PROTECTED_PATHS=(
+  "research-workspace"
   "research"
   "research/_template"
   "maintenance"
@@ -73,9 +74,8 @@ if [ "${fail}" -ne 0 ]; then
   {
     echo ""
     echo "FAILED: private research, maintenance, or audit material would be published."
-    echo "These files must stay in /research/, /maintenance/, or at the repository"
-    echo "root (HUGO_MAINTENANCE_AUDIT.md) — all git-ignored — and must never enter"
-    echo "Hugo content, static directories, or the deployment asset directory."
+    echo "These files must stay in /research-workspace/ (git-ignored) and must never"
+    echo "enter Hugo content, static directories, or the deployment asset directory."
     echo "Remove the files from the asset directory, then rebuild."
   } >&2
   exit 1

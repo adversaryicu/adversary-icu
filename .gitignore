@@ -1,15 +1,7 @@
-# Local editorial and working notes; never publish or commit these.
-.local/
-
 # Hugo build output and temporary build lock.
 public/
 .hugo_build.lock
 
-# Local research workspace; never publish or commit these.
-/research/
-
-# Local maintenance reference documents; never publish or commit these.
-/maintenance/
-
-# Local maintenance audit; never publish or commit this.
-/HUGO_MAINTENANCE_AUDIT.md
+# Local non-site workspace: research, lab evidence, verification,
+# maintenance notes, and local drafts. Never publish or commit these.
+/research-workspace/

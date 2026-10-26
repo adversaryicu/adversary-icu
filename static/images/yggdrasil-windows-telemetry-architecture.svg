@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="100%" height="100%" role="img" aria-label="Yggdrasil on Windows socket visibility terminal schematic">
+  <defs>
+    <style>
+      .bg { fill: #0B0D10; }
+      .lane { fill: #11151A; stroke: #21262D; stroke-width: 1; }
+      .box { fill: #161B22; stroke: #30363D; stroke-width: 1; }
+      .box-proc { fill: transparent; stroke: #30363D; stroke-width: 1; stroke-dasharray: 4 3; }
+      .wire { fill: #0B0D10; stroke: #30363D; stroke-width: 1; }
+      
+      text { font-family: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+      
+      .prompt { font-size: 11px; fill: #8B98A5; }
+      .prompt-cmd { fill: #E6EDF3; }
+      .prompt-red { fill: #C44B4B; font-weight: 700; }
+      
+      .tag-red { font-size: 11px; font-weight: 700; fill: #C44B4B; }
+      .tag-title { font-size: 11px; font-weight: 700; fill: #E6EDF3; }
+      .proc-label { font-size: 10px; fill: #6E7681; }
+      
+      .txt-node { font-size: 12px; font-weight: 600; fill: #E6EDF3; }
+      .txt-sub { font-size: 10px; fill: #8B98A5; }
+      
+      .lbl-event { font-size: 10px; font-weight: 600; fill: #E6EDF3; }
+      .lbl-internal { font-size: 10px; fill: #6E7681; }
+      
+      .result-tag { font-size: 10px; font-weight: 700; fill: #C44B4B; }
+      .result-text { font-size: 10px; fill: #8B98A5; }
+      .footer-text { font-size: 10px; fill: #484F58; }
+      
+      .line-os { stroke: #E6EDF3; stroke-width: 1.5; fill: none; marker-end: url(#m-white); }
+      .line-os-rev { stroke: #E6EDF3; stroke-width: 1.5; fill: none; marker-end: url(#m-white-rev); }
+      .line-mem { stroke: #6E7681; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; marker-end: url(#m-gray); }
+    </style>
+    <marker id="m-white" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#E6EDF3" />
+    </marker>
+    <marker id="m-white-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1 L 0 5 L 8 9 z" fill="#E6EDF3" />
+    </marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#6E7681" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1000" height="520" class="bg"/>
+
+  <!-- Top Prompt & Legend -->
+  <text x="20" y="28" class="prompt"><tspan class="prompt-red">$</tspan> sysmon-trace <tspan class="prompt-cmd">--topology yggdrasil</tspan></text>
+  
+  <line x1="620" y1="24" x2="650" y2="24" class="line-os"/>
+  <text x="660" y="28" class="lbl-event">OS Socket [Sysmon Event 3]</text>
+  
+  <line x1="835" y1="24" x2="865" y2="24" class="line-mem"/>
+  <text x="875" y="28" class="lbl-internal">In-Process [Unlogged]</text>
+
+  <!-- ================= LANE 1: TUN ================= -->
+  <rect x="20" y="44" width="960" height="136" class="lane"/>
+  <text x="35" y="66" class="tag-red">01 //</text>
+  <text x="72" y="66" class="tag-title">KERNEL TUN DAEMON (yggdrasil.exe)</text>
+
+  <!-- Target Service -->
+  <rect x="35" y="82" width="165" height="54" class="box"/>
+  <text x="117" y="104" text-anchor="middle" class="txt-node">Target Service</text>
+  <text x="117" y="122" text-anchor="middle" class="txt-sub">[0200::/7]:8080</text>
+
+  <!-- Path -> Kernel -->
+  <path d="M 200 109 L 265 109" class="line-os"/>
+  <text x="232" y="100" text-anchor="middle" class="lbl-event">Event 3</text>
+
+  <!-- Windows TCP/IP + Wintun -->
+  <rect x="265" y="82" width="215" height="54" class="box"/>
+  <text x="372" y="104" text-anchor="middle" class="txt-node">Windows TCP/IP</text>
+  <text x="372" y="122" text-anchor="middle" class="txt-sub">Wintun (ygtun adapter)</text>
+
+  <!-- Path -> Daemon -->
+  <path d="M 480 109 L 545 109" class="line-os"/>
+  <text x="512" y="100" text-anchor="middle" class="lbl-internal">kernel</text>
+
+  <!-- yggdrasil.exe -->
+  <rect x="545" y="82" width="170" height="54" class="box"/>
+  <text x="630" y="104" text-anchor="middle" class="txt-node">yggdrasil.exe</text>
+  <text x="630" y="122" text-anchor="middle" class="txt-sub">ironwood session</text>
+
+  <!-- Path -> Wire -->
+  <path d="M 715 109 L 795 109" class="line-os"/>
+  <text x="755" y="100" text-anchor="middle" class="lbl-event">Event 3</text>
+
+  <!-- Underlay Peer -->
+  <rect x="795" y="82" width="170" height="54" class="wire"/>
+  <text x="880" y="104" text-anchor="middle" class="txt-node">Underlay Peer</text>
+  <text x="880" y="122" text-anchor="middle" class="txt-sub">outer socket</text>
+
+  <!-- Result -->
+  <text x="35" y="162" class="result-tag">&gt;&gt; TELEMETRY:</text>
+  <text x="125" y="162" class="result-text">OS logs both overlay socket [0200::/7]:8080 and outer peer socket in Sysmon Event 3.</text>
+
+
+  <!-- ================= LANE 2: FORWARDER ================= -->
+  <rect x="20" y="194" width="960" height="142" class="lane"/>
+  <text x="35" y="216" class="tag-red">02 //</text>
+  <text x="72" y="216" class="tag-title">USERSPACE FORWARDER (yggstack.exe)</text>
+
+  <!-- Local Service -->
+  <rect x="35" y="238" width="165" height="54" class="box"/>
+  <text x="117" y="260" text-anchor="middle" class="txt-node">Local Service</text>
+  <text x="117" y="278" text-anchor="middle" class="txt-sub">127.0.0.1:8080</text>
+
+  <!-- Path <- yggstack (Loopback) -->
+  <path d="M 265 265 L 200 265" class="line-os-rev"/>
+  <text x="232" y="254" text-anchor="middle" class="lbl-event">Event 3</text>
+  <text x="232" y="282" text-anchor="middle" class="txt-sub">loopback</text>
+
+  <!-- Process: yggstack.exe -->
+  <rect x="265" y="230" width="450" height="74" class="box-proc"/>
+  <text x="278" y="244" class="proc-label">PROCESS // yggstack.exe</text>
+
+  <!-- Sub: gVisor Netstack -->
+  <rect x="278" y="250" width="180" height="44" class="box"/>
+  <text x="368" y="269" text-anchor="middle" class="txt-node">gVisor Netstack</text>
+  <text x="368" y="284" text-anchor="middle" class="txt-sub">in-process listener</text>
+
+  <!-- Path In-Process -->
+  <path d="M 458 272 L 518 272" class="line-mem"/>
+  <text x="488" y="264" text-anchor="middle" class="lbl-internal">internal</text>
+
+  <!-- Sub: Peer Transport -->
+  <rect x="518" y="250" width="182" height="44" class="box"/>
+  <text x="609" y="269" text-anchor="middle" class="txt-node">Peer Transport</text>
+  <text x="609" y="284" text-anchor="middle" class="txt-sub">outer socket dialer</text>
+
+  <!-- Path -> Wire -->
+  <path d="M 715 265 L 795 265" class="line-os"/>
+  <text x="755" y="254" text-anchor="middle" class="lbl-event">Event 3</text>
+
+  <!-- Underlay Peer -->
+  <rect x="795" y="238" width="170" height="54" class="wire"/>
+  <text x="880" y="260" text-anchor="middle" class="txt-node">Underlay Peer</text>
+  <text x="880" y="278" text-anchor="middle" class="txt-sub">outer socket</text>
+
+  <!-- Result -->
+  <text x="35" y="322" class="result-tag">&gt;&gt; TELEMETRY:</text>
+  <text x="125" y="322" class="result-text">OS logs loopback handoff (127.0.0.1:8080) and outer peer socket; 0200::/7 is unlogged.</text>
+
+
+  <!-- ================= LANE 3: EMBEDDED ================= -->
+  <rect x="20" y="350" width="960" height="142" class="lane"/>
+  <text x="35" y="372" class="tag-red">03 //</text>
+  <text x="72" y="372" class="tag-title">FULLY EMBEDDED STACK (Custom Binary)</text>
+
+  <!-- Process: Custom Binary -->
+  <rect x="35" y="386" width="680" height="74" class="box-proc"/>
+  <text x="48" y="400" class="proc-label">SINGLE PROCESS // Application + In-Memory Network Stack</text>
+
+  <!-- Sub: App Logic -->
+  <rect x="48" y="406" width="185" height="44" class="box"/>
+  <text x="140" y="425" text-anchor="middle" class="txt-node">Application Logic</text>
+  <text x="140" y="440" text-anchor="middle" class="txt-sub">DialContext / Listen</text>
+
+  <!-- Path In-Process 1 -->
+  <path d="M 233 428 L 293 428" class="line-mem"/>
+  <text x="263" y="420" text-anchor="middle" class="lbl-internal">internal</text>
+
+  <!-- Sub: gVisor & Ironwood -->
+  <rect x="293" y="406" width="200" height="44" class="box"/>
+  <text x="393" y="425" text-anchor="middle" class="txt-node">gVisor &amp; Ironwood</text>
+  <text x="393" y="440" text-anchor="middle" class="txt-sub">in-process overlay stack</text>
+
+  <!-- Path In-Process 2 -->
+  <path d="M 493 428 L 553 428" class="line-mem"/>
+  <text x="523" y="420" text-anchor="middle" class="lbl-internal">internal</text>
+
+  <!-- Sub: Peer Transport -->
+  <rect x="553" y="406" width="147" height="44" class="box"/>
+  <text x="626" y="425" text-anchor="middle" class="txt-node">Peer Transport</text>
+  <text x="626" y="440" text-anchor="middle" class="txt-sub">outer socket dialer</text>
+
+  <!-- Path -> Wire -->
+  <path d="M 715 421 L 795 421" class="line-os"/>
+  <text x="755" y="410" text-anchor="middle" class="lbl-event">Event 3</text>
+
+  <!-- Underlay Peer -->
+  <rect x="795" y="394" width="170" height="54" class="wire"/>
+  <text x="880" y="416" text-anchor="middle" class="txt-node">Underlay Peer</text>
+  <text x="880" y="434" text-anchor="middle" class="txt-sub">outer socket</text>
+
+  <!-- Result -->
+  <text x="35" y="478" class="result-tag">&gt;&gt; TELEMETRY:</text>
+  <text x="125" y="478" class="result-text">OS logs only outer peer socket; application sessions and 0200::/7 remain in process memory.</text>
+
+  <!-- Footer Divider / Prompt -->
+  <text x="20" y="508" class="footer-text">-- [Sysmon v15.22 / Win10 Lab] White solid paths generate Event 3 records; gray dashed paths remain in memory --</text>
+</svg>

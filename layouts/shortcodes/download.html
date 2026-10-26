@@ -1,0 +1,7 @@
+{{- $src := .Get "src" -}}
+{{- with resources.Get $src -}}
+  {{- $download := resources.Copy $src . -}}
+  <a href="{{ $download.RelPermalink }}" download>{{ $.Get "text" | default "Download" }}</a>
+{{- else -}}
+  {{- errorf "Download asset not found: %s" $src -}}
+{{- end -}}
