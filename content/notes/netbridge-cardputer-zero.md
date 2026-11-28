@@ -6,6 +6,8 @@ summary = "Field note on NetBridge, an on-demand inline Wi-Fi tap and browser-ba
 tags = ["netbridge", "cardputer-zero", "network-tap", "traffic-analysis", "mitmproxy"]
 +++
 
+**Repository:** [github.com/adversaryicu/Netbridge](https://github.com/adversaryicu/Netbridge)
+
 I built [NetBridge](https://github.com/adversaryicu/Netbridge) to turn an M5Stack Cardputer Zero into a pocket-sized Wi-Fi network tap. Launching it from APPLaunch brings up an isolated hotspot bridged to Ethernet so I can inspect traffic from a test device, and pressing `ESC` shuts everything down and restores my previous Wi-Fi connection.
 
 <figure>
